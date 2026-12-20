@@ -1,22 +1,28 @@
-# Frontend Mentor - Contact form
+# Frontend Mentor - Contact form solution
 
-![Design preview for the Contact form coding challenge](./design/desktop-preview.jpg)
+This is a solution to the [Contact form challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/contact-form--G-hYlqKJj). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Project structure](#project-structure)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [How to run it](#how-to-run-it)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
+### The challenge
 
-## The challenge
-
-Your challenge is to build out this contact form and get it looking as close to the design as possible. Pay particular attention to making this form accessible. Building accessible forms is a key skill for front-end developers. So this is a perfect challenge to practice.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to: 
+Users should be able to:
 
 - Complete the form and see a success toast message upon successful submission
 - Receive form validation messages if:
@@ -27,87 +33,158 @@ Your users should be able to:
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+<!-- TODO: add a screenshot of the finished project and change the path below -->
+![Screenshot of the contact form](./screenshot.jpg)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+- Solution URL: [Add solution URL here](https://your-solution-url.com)
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+## My process
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Built with
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+- Semantic HTML5 markup (`main`, `section`, `header`, `fieldset` + `legend`)
+- CSS custom properties (design tokens in their own file)
+- CSS Grid and Flexbox
+- Mobile-first workflow, with the media queries in a separate file
+- BEM naming for CSS classes
+- Vanilla JavaScript with ES modules
+- Constraint Validation API
+- ARIA: `aria-invalid`, `aria-describedby`, live region with `role="status"`
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+No frameworks and no build tools: just HTML, CSS and JavaScript.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Project structure
 
-## Using AI coding assistants
+```
+contact-form-main/
+├── index.html
+├── assets/            fonts and icons from Frontend Mentor
+├── css/
+│   ├── variables.css  colors, fonts, spaces, sizes (design tokens)
+│   ├── style.css      small reset + all the components (mobile first)
+│   └── responsive.css media queries for bigger and very small screens
+└── js/
+    ├── main.js        connects the form: submit, live checks, fake send
+    ├── validation.js  checks a field and shows or hides its error
+    └── toast.js       shows the "Message Sent!" toast and closes it
+```
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+Each file has **one job**. The CSS files load in this order: variables → components → media queries.
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### What I learned
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+**1. Why `event.preventDefault()` is needed**
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+The default action of a form is to send the data to the `action` URL. With no `action`, that is the same page, so the page reloads and the JavaScript work is lost. `preventDefault()` stops this, so my code can handle the form.
 
-## Building your project
+```js
+async function handleSubmit(event) {
+  event.preventDefault(); // stop the normal submit (page reload)
+  // ...
+}
+```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**2. The rules live in the HTML, the JS only reads them**
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+I kept `required`, `type="email"` and `pattern` in the HTML, and I added `novalidate` to the form to hide the browser's own bubbles. The error messages are in `data-error-*` attributes, so the JS does not contain any text.
 
-## Deploying your project
+```html
+<input id="email" type="email" required
+  pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+  aria-describedby="email-error"
+  data-error-required="This field is required"
+  data-error-invalid="Please enter a valid email address">
+<p class="field__error" id="email-error"></p>
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+```js
+if (isEmpty(field)) return field.dataset.errorRequired;
+if (field.validity.typeMismatch || field.validity.patternMismatch) {
+  return field.dataset.errorInvalid;
+}
+```
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**3. One attribute for style and accessibility**
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+When a field has an error, the JS adds `aria-invalid="true"`. The CSS uses the same attribute for the red border, so what you see and what a screen reader says always match. An empty error paragraph is hidden with `:empty`.
 
-## Create a custom `README.md`
+```css
+.field__control[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+.field__error:empty {
+  display: none;
+}
+```
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+**4. Accessible custom radios and checkbox**
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+I did not hide the real inputs. I changed how they look with `appearance: none`, so they still work with the keyboard and screen readers. With `:has()`, the whole radio box changes color when its radio is checked, without JavaScript.
 
-## Submitting your solution
+```css
+.choice--radio:has(.choice__input:checked) {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+```
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+**5. Live regions**
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+The toast container (`role="status"`) is on the page from the start. The JS copies the toast from a `<template>` and puts it inside, so screen readers read "Message Sent!" aloud.
 
-## Sharing your solution
+**6. Small UX details**
 
-There are multiple places you can share your solution:
+- All errors show at the same time, and the focus moves to the first invalid field
+- An error disappears while the user is fixing the field
+- A field with only spaces counts as empty
+- While "sending", the button shows a spinner (`aria-busy`) and ignores extra clicks
+- Animations respect `prefers-reduced-motion`
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### Continued development
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+- Test with a real screen reader (NVDA) during the work, not only at the end
+- Learn more about error summaries for long forms
+- Check colour contrast: the design's red error text (about 4:1) and grey input border (about 2.6:1) are a bit below WCAG AA
+- Replace the fake send with a real `fetch()` and handle network errors
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### Useful resources
 
-## Got feedback for us?
+- [MDN – Client-side form validation](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation) - how the Constraint Validation API works
+- [MDN – ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions) - why the live region must exist before the content is added
+- [MDN – Event.preventDefault()](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) - what default actions are
+- [BEM – Introduction](https://getbem.com/introduction/) - the naming method for the CSS classes
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+### AI Collaboration
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+I used **Claude** (Anthropic) as a coding assistant and mentor:
 
-**Have fun building!** 🚀
+- It wrote a first version of the project from my requirements (semantic HTML, CSS variables in a separate file, a separate responsive file, a nice success message)
+- I asked it to explain the parts I didn't understand: where the submit starts, what `preventDefault()` does and why the page reloads, how the error messages are chosen, what BEM is
+- I asked for a simpler JavaScript, so it split the code into three small modules with clear names
+- At the end, it reviewed the code for best practices and translated the comments into simple English
+
+**What worked well:** asking "why" questions step by step, and testing each change in the browser.
+**What didn't:** the first version of the JS was too clever for me to read, so I asked for a simpler one.
+
+## How to run it
+
+The JavaScript uses ES modules (`type="module"`), so the page must run on a local server. Opening `index.html` with a double click does not work.
+
+Use the Live Server extension in VS Code, or run this in the project folder:
+
+```
+python -m http.server 5500
+```
+
+Then open `http://localhost:5500`.
+
+## Author
+
+- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
+- GitHub - [@yourusername](https://github.com/yourusername)
