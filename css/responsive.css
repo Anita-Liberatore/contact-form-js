@@ -1,7 +1,21 @@
 /* ==========================================================================
-   Responsive – min-width breakpoints (mobile first).
+   Responsive – min-width breakpoints only (mobile first).
+   We start from the smallest screen (320px) in style.css and add space
+   as the screen gets bigger.
    The media queries use "em": they respect the user's zoom and font size.
    ========================================================================== */
+
+/* ---- 360px and up → a bit more space inside the card and the inputs ---- */
+@media (min-width: 22.5em) {
+  .contact-card {
+    padding: var(--space-5);
+  }
+
+  .choice--radio,
+  .field__control {
+    padding-inline: var(--space-5);
+  }
+}
 
 /* ---- Tablet: 600px and up → names and radios side by side ---- */
 @media (min-width: 37.5em) {
@@ -10,7 +24,7 @@
   }
 
   .field__control--textarea {
-    min-block-size: 6.5rem;
+    min-block-size: var(--textarea-height-desktop);
   }
 }
 
@@ -23,17 +37,5 @@
 
   .contact-card {
     padding: var(--space-7);
-  }
-}
-
-/* ---- Very small screens (320px): get back some space ---- */
-@media (max-width: 22.5em) {
-  .contact-card {
-    padding: var(--space-4);
-  }
-
-  .choice--radio,
-  .field__control {
-    padding-inline: var(--space-4);
   }
 }

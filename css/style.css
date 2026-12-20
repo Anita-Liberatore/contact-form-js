@@ -2,6 +2,7 @@
    Component styles – mobile first.
    The styles for bigger screens are in responsive.css.
    Class names: BEM (block__element--modifier).
+   Animations and transitions are at the end, in the "Motion" section.
    ========================================================================== */
 
 /* ---------- Small reset ----------
@@ -39,17 +40,6 @@ legend {
   padding: 0;
 }
 
-/* Respect users who asked for less motion in their system settings */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 /* ---------- Base ---------- */
 
 body {
@@ -76,7 +66,7 @@ body {
 .contact-card {
   inline-size: 100%;
   max-inline-size: var(--card-max-width);
-  padding: var(--space-5);
+  padding: var(--space-4);
   background-color: var(--color-surface);
   border-radius: var(--radius-lg);
 }
@@ -89,7 +79,7 @@ body {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.0625rem;
+  letter-spacing: var(--letter-spacing-title);
 }
 
 /* ---------- Form layout ---------- */
@@ -135,16 +125,20 @@ body {
 .field__control {
   inline-size: 100%;
   min-block-size: var(--control-height);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
   font-size: var(--font-size-md);
   background-color: var(--color-surface);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
-  transition:
-    border-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
 }
 
+.field__control--textarea {
+  min-block-size: var(--textarea-height-mobile);
+  resize: vertical;
+  line-height: var(--line-height-base);
+}
+
+/* States: from the least specific selector to the most specific */
 .field__control:hover {
   border-color: var(--color-accent);
 }
@@ -155,19 +149,13 @@ body {
   box-shadow: var(--focus-ring);
 }
 
-.field__control--textarea {
-  min-block-size: 15rem;
-  resize: vertical;
-  line-height: var(--line-height-base);
-}
-
 /* Error state: it uses aria-invalid, so the style and accessibility always match */
 .field__control[aria-invalid="true"] {
   border-color: var(--color-error);
 }
 
 .field__control[aria-invalid="true"]:focus-visible {
-  box-shadow: 0 0 0 3px hsl(0 66% 54% / 0.2);
+  box-shadow: var(--focus-ring-error);
 }
 
 .field__error {
@@ -196,22 +184,20 @@ body {
 
 .choice--radio {
   min-block-size: var(--control-height);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
   font-size: var(--font-size-md);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
-  transition:
-    border-color var(--duration-fast) ease,
-    background-color var(--duration-fast) ease;
 }
 
+.choice--checkbox {
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-inline-start: var(--space-1);
+}
+
+/* Radio box states: from the least specific selector to the most specific */
 .choice--radio:hover {
-  border-color: var(--color-accent);
-}
-
-/* :has() → the whole box changes when its radio is checked, no JS needed */
-.choice--radio:has(.choice__input:checked) {
-  background-color: var(--color-accent-soft);
   border-color: var(--color-accent);
 }
 
@@ -219,10 +205,10 @@ body {
   border-color: var(--color-error);
 }
 
-.choice--checkbox {
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding-inline-start: var(--space-1);
+/* :has() → the whole box changes when its radio is checked, no JS needed */
+.choice--radio:has(.choice__input:checked) {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
 }
 
 /* The real input stays on the page (focus, keyboard, screen readers):
@@ -236,7 +222,6 @@ body {
   border: 2px solid var(--color-border);
   background: no-repeat center / contain;
   cursor: pointer;
-  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .choice__input:active {
@@ -252,16 +237,18 @@ body {
   border-radius: 50%;
 }
 
+.choice--checkbox .choice__input {
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
+  /* Center the box on the first line of text:
+     (line height - box size) / 2. "lh" = the height of one line. */
+  margin-block-start: calc((1lh - var(--checkbox-size)) / 2);
+  border-radius: 2px;
+}
+
 .choice--radio .choice__input:checked {
   border: 0;
   background-image: url("../assets/images/icon-radio-selected.svg");
-}
-
-.choice--checkbox .choice__input {
-  inline-size: 1.125rem;
-  block-size: 1.125rem;
-  margin-block-start: 0.1875rem; /* lines it up with the first line of text */
-  border-radius: 2px;
 }
 
 .choice--checkbox .choice__input:checked {
@@ -294,15 +281,12 @@ body {
   padding: var(--space-4) var(--space-5);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--letter-spacing-button);
   color: var(--color-white);
   background-color: var(--color-accent);
   border: 0;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) ease,
-    transform var(--duration-fast) var(--ease-out);
 }
 
 .button:hover {
@@ -326,12 +310,11 @@ body {
 
 .button__spinner {
   display: none;
-  inline-size: 1.125rem;
-  block-size: 1.125rem;
-  border: 2px solid hsl(0 0% 100% / 0.35);
+  inline-size: var(--spinner-size);
+  block-size: var(--spinner-size);
+  border: 2px solid var(--color-spinner-track);
   border-top-color: var(--color-white);
   border-radius: 50%;
-  animation: spin 700ms linear infinite;
 }
 
 .button[aria-busy="true"] .button__spinner {
@@ -340,6 +323,8 @@ body {
 
 /* ---------- Toast ---------- */
 
+/* position: fixed is the usual pattern for a toast: it is small,
+   it closes by itself after a few seconds and it does not block clicks */
 .toast-region {
   position: fixed;
   inset-block-start: var(--space-5);
@@ -359,12 +344,6 @@ body {
   background-color: var(--color-grey-900);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-toast);
-  animation: toast-in 450ms var(--ease-out) both;
-}
-
-/* Exit animation: keep 300ms, the same as EXIT_TIME in toast.js */
-.toast--leaving {
-  animation: toast-out 300ms ease-in both;
 }
 
 .toast__title {
@@ -376,13 +355,9 @@ body {
   font-weight: var(--font-weight-bold);
 }
 
-.toast__icon {
-  animation: pop 500ms 200ms var(--ease-out) both;
-}
-
 .toast__text {
   font-size: var(--font-size-sm);
-  color: hsl(0 0% 100% / 0.85);
+  color: var(--color-toast-text);
 }
 
 /* Progress bar: it shows how much time is left before the toast closes */
@@ -393,15 +368,13 @@ body {
   block-size: 4px;
   background-color: var(--color-green-600);
   transform-origin: left;
-  /* toast.js sets --toast-duration, so the time is written in one place only */
-  animation: progress var(--toast-duration, 5000ms) linear forwards;
 }
 
 /* ---------- Attribution ---------- */
 
 .attribution {
   padding: var(--space-4);
-  font-size: 0.6875rem;
+  font-size: var(--font-size-xs);
   text-align: center;
 }
 
@@ -413,6 +386,59 @@ body {
 .attribution a:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Motion
+   We add animations and transitions ONLY for users who did not ask for
+   less motion in their system settings. So we never need to force
+   them off later.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .field__control {
+    transition:
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease;
+  }
+
+  .choice--radio {
+    transition:
+      border-color var(--duration-fast) ease,
+      background-color var(--duration-fast) ease;
+  }
+
+  .choice__input {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .button {
+    transition:
+      background-color var(--duration-fast) ease,
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .button__spinner {
+    animation: spin 700ms linear infinite;
+  }
+
+  .toast {
+    animation: toast-in 450ms var(--ease-out) both;
+  }
+
+  /* Exit animation: keep 300ms, the same as EXIT_TIME in toast.js */
+  .toast--leaving {
+    animation: toast-out 300ms ease-in both;
+  }
+
+  .toast__icon {
+    animation: pop 500ms 200ms var(--ease-out) both;
+  }
+
+  /* toast.js sets --toast-duration, so the time is written in one place only */
+  .toast__progress {
+    animation: progress var(--toast-duration, 5000ms) linear forwards;
+  }
 }
 
 /* ---------- Keyframes ---------- */

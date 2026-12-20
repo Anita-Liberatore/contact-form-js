@@ -35,13 +35,12 @@ Users should be able to:
 
 ### Screenshot
 
-<!-- TODO: add a screenshot of the finished project and change the path below -->
-![Screenshot of the contact form](./screenshot.jpg)
+![Screenshot of the contact form on desktop](./screenshot.png)
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: [github.com/Anita-Liberatore/contact-form-js](https://github.com/Anita-Liberatore/contact-form-js)
+- Live Site URL: [contact-form-js-kappa.vercel.app](https://contact-form-js-kappa.vercel.app/)
 
 ## My process
 
@@ -67,7 +66,7 @@ contact-form-main/
 ├── css/
 │   ├── variables.css  colors, fonts, spaces, sizes (design tokens)
 │   ├── style.css      small reset + all the components (mobile first)
-│   └── responsive.css media queries for bigger and very small screens
+│   └── responsive.css media queries for bigger screens (min-width only)
 └── js/
     ├── main.js        connects the form: submit, live checks, fake send
     ├── validation.js  checks a field and shows or hides its error
@@ -144,7 +143,27 @@ The toast container (`role="status"`) is on the page from the start. The JS copi
 - An error disappears while the user is fixing the field
 - A field with only spaces counts as empty
 - While "sending", the button shows a spinner (`aria-busy`) and ignores extra clicks
-- Animations respect `prefers-reduced-motion`
+
+**7. Cleaner CSS after the Frontend Mentor report**
+
+The automatic report found some CSS warnings, so I fixed them:
+
+- **Motion without `!important`:** instead of turning animations off for users who want less motion, I add them only for users who don't mind motion:
+
+  ```css
+  @media (prefers-reduced-motion: no-preference) {
+    .toast {
+      animation: toast-in 450ms var(--ease-out) both;
+    }
+  }
+  ```
+
+- **Selector order:** inside each component, the rules go from the least specific selector to the most specific, so the cascade is easy to follow
+- **No magic numbers:** the checkbox is centered on the first line of text with `calc((1lh - var(--checkbox-size)) / 2)` instead of a fixed `3px`
+- **More variables:** sizes, letter spacing and colors (like the red focus ring) now live in `variables.css`
+- **Only `min-width` media queries:** the base styles are for the smallest screen (320px), and the media queries only add space on bigger screens
+
+I kept `position: fixed` for the toast: it is the usual pattern for a small message that closes by itself after a few seconds and does not block clicks.
 
 ### Continued development
 
@@ -186,5 +205,5 @@ Then open `http://localhost:5500`.
 
 ## Author
 
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- GitHub - [@yourusername](https://github.com/yourusername)
+- Website - [Anita Liberatore](https://anitaliberatore.dev)
+- GitHub - [@Anita-Liberatore](https://github.com/Anita-Liberatore)

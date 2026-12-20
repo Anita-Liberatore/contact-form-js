@@ -32,18 +32,24 @@
   --color-accent-soft: var(--color-green-200);
   --color-error: var(--color-red);
   --color-focus: var(--color-green-600);
+  --color-toast-text: hsl(0 0% 100% / 0.85);
+  --color-spinner-track: hsl(0 0% 100% / 0.35);
 
   /* ---- Typography ---- */
   --font-family: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-regular: 400;
   --font-weight-bold: 700;
 
+  --font-size-xs: 0.6875rem; /* 11px – footer */
   --font-size-sm: 1rem;      /* 16px – labels, errors */
   --font-size-md: 1.125rem;  /* 18px – inputs, button */
   --font-size-xl: 2rem;      /* 32px – title */
 
   --line-height-tight: 1;
   --line-height-base: 1.5;
+
+  --letter-spacing-title: -0.0625rem;
+  --letter-spacing-button: 0.02em;
 
   /* ---- Spaces (4px scale) ---- */
   --space-1: 0.25rem; /*  4px */
@@ -60,13 +66,18 @@
   --toast-max-width: 32rem;
   --control-height: 3.1875rem; /* 51px */
   --button-height: 3.6875rem;  /* 59px */
-  --choice-indicator: 1.25rem;
+  --choice-indicator: 1.25rem;  /* radio */
+  --checkbox-size: 1.125rem;
+  --spinner-size: 1.125rem;
+  --textarea-height-mobile: 15rem;
+  --textarea-height-desktop: 6.5rem;
 
   /* ---- Borders and shadows ---- */
   --radius-sm: 0.5rem;  /*  8px */
   --radius-lg: 1rem;    /* 16px */
   --border-width: 1px;
   --focus-ring: 0 0 0 3px hsl(169 82% 27% / 0.25);
+  --focus-ring-error: 0 0 0 3px hsl(0 66% 54% / 0.2);
   --shadow-toast: 0 1.25rem 2.5rem -0.75rem hsl(187 24% 22% / 0.45);
 
   /* ---- Motion ---- */
