@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible contact form – Frontend Mentor challenge.">
+  <meta name="theme-color" content="hsl(148, 38%, 91%)">
+
+  <title>Frontend Mentor | Contact form</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <!-- Preload the font: the browser downloads it early, so the text does not "jump" -->
+  <link rel="preload" href="./assets/fonts/Karla-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+
+  <!-- The order is important: first the variables, then the components, then the media queries -->
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+
+  <!-- type="module" waits for the HTML: the script runs when the page is ready -->
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+
+  <main class="page">
+    <section class="contact-card" aria-labelledby="contact-title">
+      <header class="contact-card__header">
+        <h1 id="contact-title" class="contact-card__title">Contact Us</h1>
+      </header>
+
+      <!--
+        novalidate: turns off the browser's own error bubbles (we cannot style them,
+        and they look different in every browser). We keep required/type/pattern:
+        our JS reads them with the Constraint Validation API.
+      -->
+      <form class="contact-form" id="contact-form" novalidate>
+
+        <div class="contact-form__row">
+          <div class="field">
+            <label class="field__label" for="first-name">
+              First Name <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__control"
+              type="text"
+              id="first-name"
+              name="firstName"
+              autocomplete="given-name"
+              required
+              aria-describedby="first-name-error"
+              data-error-required="This field is required"
+            >
+            <p class="field__error" id="first-name-error"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="last-name">
+              Last Name <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__control"
+              type="text"
+              id="last-name"
+              name="lastName"
+              autocomplete="family-name"
+              required
+              aria-describedby="last-name-error"
+              data-error-required="This field is required"
+            >
+            <p class="field__error" id="last-name-error"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="email">
+            Email Address <span class="field__required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="field__control"
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            inputmode="email"
+            spellcheck="false"
+            required
+            pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+            aria-describedby="email-error"
+            data-error-required="This field is required"
+            data-error-invalid="Please enter a valid email address"
+          >
+          <p class="field__error" id="email-error"></p>
+        </div>
+
+        <!-- A group of radios: fieldset + legend is the accessible way to build it -->
+        <fieldset class="field field--group" id="query-type">
+          <legend class="field__label">
+            Query Type <span class="field__required" aria-hidden="true">*</span>
+          </legend>
+
+          <div class="contact-form__row">
+            <label class="choice choice--radio">
+              <input
+                class="choice__input"
+                type="radio"
+                name="queryType"
+                value="general"
+                required
+                aria-describedby="query-type-error"
+                data-error-required="Please select a query type"
+              >
+              <span class="choice__text">General Enquiry</span>
+            </label>
+
+            <label class="choice choice--radio">
+              <input
+                class="choice__input"
+                type="radio"
+                name="queryType"
+                value="support"
+                aria-describedby="query-type-error"
+              >
+              <span class="choice__text">Support Request</span>
+            </label>
+          </div>
+
+          <p class="field__error" id="query-type-error"></p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="message">
+            Message <span class="field__required" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            class="field__control field__control--textarea"
+            id="message"
+            name="message"
+            rows="4"
+            required
+            aria-describedby="message-error"
+            data-error-required="This field is required"
+          ></textarea>
+          <p class="field__error" id="message-error"></p>
+        </div>
+
+        <div class="field field--consent">
+          <label class="choice choice--checkbox">
+            <input
+              class="choice__input"
+              type="checkbox"
+              id="consent"
+              name="consent"
+              required
+              aria-describedby="consent-error"
+              data-error-required="To submit this form, please consent to being contacted"
+            >
+            <span class="choice__text">
+              I consent to being contacted by the team
+              <span class="field__required" aria-hidden="true">*</span>
+            </span>
+          </label>
+          <p class="field__error" id="consent-error"></p>
+        </div>
+
+        <button class="button" type="submit">
+          <span class="button__label">Submit</span>
+          <span class="button__spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!--
+    Live region: it must be on the page from the start. If we add it later,
+    screen readers do not read the new content inside it.
+  -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <template id="toast-template">
+    <div class="toast">
+      <p class="toast__title">
+        <img class="toast__icon" src="./assets/images/icon-success-check.svg" alt="" width="20" height="21">
+        Message Sent!
+      </p>
+      <p class="toast__text">Thanks for completing the form. We'll be in touch soon!</p>
+      <span class="toast__progress" aria-hidden="true"></span>
+    </div>
+  </template>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+</body>
+</html>

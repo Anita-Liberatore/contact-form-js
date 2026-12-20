@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Responsive – min-width breakpoints (mobile first).
+   The media queries use "em": they respect the user's zoom and font size.
+   ========================================================================== */
+
+/* ---- Tablet: 600px and up → names and radios side by side ---- */
+@media (min-width: 37.5em) {
+  .contact-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field__control--textarea {
+    min-block-size: 6.5rem;
+  }
+}
+
+/* ---- Desktop: 768px and up → more space around the card ---- */
+@media (min-width: 48em) {
+  .page {
+    place-items: center;
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .contact-card {
+    padding: var(--space-7);
+  }
+}
+
+/* ---- Very small screens (320px): get back some space ---- */
+@media (max-width: 22.5em) {
+  .contact-card {
+    padding: var(--space-4);
+  }
+
+  .choice--radio,
+  .field__control {
+    padding-inline: var(--space-4);
+  }
+}
